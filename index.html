@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="google-site-verification" content="inlJ--pbzqRzZ8_su-R0xruBWgBLyYECq1P7BdRg_Fg" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aman Virurkar — Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <style>
+    /* ==== GLOBAL ==== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #111;
+      overflow-x: hidden;
+    }
+
+    /* ==== NAVBAR ==== */
+    nav {
+      background: white;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 16px 40px;
+      gap: 24px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #333;
+      position: relative;
+      transition: .3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #0077ff;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #0077ff;
+      transition: .3s;
+    }
+
+    nav ul li a:hover::after,
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    /* ==== HERO ==== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10%;
+      overflow: hidden;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .hero-content {
+      z-index: 1;
+      max-width: 600px;
+      text-align: left;
+    }
+
+    .hero-content h1 {
+      font-size: 50px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* ==== HERO PHOTO EFFECT ==== */
+    .hero img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+      z-index: 1;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      animation: float 6s ease-in-out infinite;
+      margin-top: 20px;
+    }
+
+    .hero img:hover {
+      transform: scale(1.08) rotate(2deg);
+      box-shadow: 0 12px 30px rgba(0, 119, 255, .4), 0 0 15px rgba(0, 255, 128, .3);
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(1deg);
+      }
+
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+    }
+
+    /* ==== NAME EFFECT ==== */
+    .name-effect {
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff6600, #0077ff, #00c853);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      border-right: 3px solid #0077ff;
+      overflow: hidden;
+      display: inline-block;
+      animation: typing 3s steps(15) 1s forwards, blink 0.7s infinite, gradientMove 4s infinite alternate;
+      position: relative;
+    }
+
+    @keyframes typing {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes blink {
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    @keyframes gradientMove {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* ==== BUTTON ==== */
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      background: #0077ff;
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      transition: .3s;
+      box-shadow: 0 4px 14px rgba(0, 119, 255, .4);
+    }
+
+    .btn:hover {
+      background: #005ecc;
+      transform: translateY(-2px);
+    }
+
+    /* ==== SECTIONS ==== */
+    section {
+      padding: 80px 10%;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 30px;
+      color: #111;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      margin: 8px auto 0;
+      background: #0077ff;
+      border-radius: 2px;
+    }
+
+    /* ==== GRID + CARDS ==== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, .08);
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out, opacity 0.6s ease-in-out;
+    }
+
+    /* Skills section images - keep small as original */
+    .skills-grid .card img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    /* Projects section - LARGER images */
+    .projects-grid {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    .projects-grid .project-img {
+      width: 400px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .10);
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .15);
+    }
+
+    .card.animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==== CONTACT ==== */
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+      transition: .2s;
+      width: 100%;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #0077ff;
+      box-shadow: 0 0 0 3px rgba(0, 119, 255, .2);
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 30px;
+      background: #0077ff;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .3s;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #005ecc;
+    }
+
+    /* ==== PREMIUM FOOTER ==== */
+    .premium-footer {
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+      color: #e0e0e0;
+      padding: 60px 10% 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .premium-footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(0, 119, 255, 0.03) 50%, transparent 70%);
+      animation: shimmer 3s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h3 {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #0077ff, #00c853, #ff6600);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      opacity: 0.8;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-links a {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .social-links a:hover {
+      background: linear-gradient(45deg, #0077ff, #00c853);
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 10px 25px rgba(0, 119, 255, 0.4);
+    }
+
+    .footer-section h4 {
+      color: #fff;
+      font-size: 18px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .footer-section h4::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, #0077ff, #00c853);
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 10px;
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-section ul li:hover {
+      opacity: 1;
+    }
+
+    .footer-section ul li a {
+      color: #e0e0e0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section ul li a:hover {
+      color: #0077ff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    .footer-bottom p {
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #0077ff;
+    }
+
+    /* ==== RESPONSIVE ==== */
+    @media(max-width:1200px) {
+      .hero-content h1 {
+        font-size: 42px;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+      }
+
+      .hero img {
+        width: 220px;
+        height: 220px;
+      }
+
+      .projects-grid .project-img {
+        width: 360px;
+        height: 220px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      }
+    }
+
+    @media(max-width:900px) {
+      .hero {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 5%;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero img {
+        width: 180px;
+        height: 180px;
+      }
+
+      .projects-grid .project-img {
+        width: 300px;
+        height: 180px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media(max-width:600px) {
+      nav ul {
+        padding: 16px 20px;
+        gap: 16px;
+        justify-content: center;
+      }
+
+      .hero-content h1 {
+        font-size: 32px;
+      }
+
+      .hero-content p {
+        font-size: 14px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 16px;
+      }
+
+      section {
+        padding: 60px 5%;
+      }
+
+      .skills-grid .card img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .projects-grid .project-img {
+        width: 260px;
+        height: 160px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .premium-footer {
+        padding: 40px 5% 15px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div id="particles-js"></div>
+    <div class="hero-content">
+      <h1>Hi, I'm <span class="name-effect">Aman Virurkar</span></h1>
+      <p>A 12th Commerce student at Balaghat Public School. Passionate about <b>Java</b>, <b>DSA</b>, and <b>MERN
+          Stack</b>.</p>
+      <a href="#contact" class="btn">Contact Me</a>
+    </div>
+    <img src="IMG-20250831-WA0000~2.jpg" alt="Aman Virurkar">
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I'm a Class 12 (Commerce) student at <b>Balaghat Public School</b>. Passionate and detail-oriented developer with
+      strong expertise in Java and modern Frontend technologies. I specialize in crafting robust backend systems using
+      Java and designing responsive, user-centric interfaces with technologies like <b>HTML, CSS, JavaScript, React.</b>
+      <br><br>
+      With a focus on clean code, performance optimization, and seamless user experience, I bridge the gap between
+      server-side logic and client-side design. I love writing code, solving DSA problems, and building full-stack
+      projects.
+      <br><br>
+      Mentors: <b>Sanket Sir (Java + DSA)</b>, <b>Shivam Sir (MERN)</b>.
+    </p>
+  </section>
+
+  <!-- SKILLS - Keep original small images -->
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="grid skills-grid">
+      <div class="card"> <img src="javalogo.jpg" alt="Java"> Java</div>
+      <div class="card"> <img src="dsalogo.webp" alt="DSA"> Data Structures </div>
+      <div class="card"> <img src="htmllogo.png" alt="HTML5"> HTML5 </div>
+      <div class="card"> <img src="csslogo.png" alt="CSS3"> CSS3 </div>
+      <div class="card"> <img src="JavaScript-Symbol.png" alt="JavaScript"> JavaScript </div>
+      <div class="card"> <img src="reactlogo.png" alt="React"> React </div>
+      <div class="card"> <img src="nodejslogo.jpg" alt="Node.js"> Node.js </div>
+      <div class="card"> <img src="https://www.etatvasoft.com/public/images/express-main-logo-hexa.svg"
+          alt="Express.js"> Express.js </div>
+      <div class="card"> <img src="mongodb-3-1175138.webp" alt="MongoDB"> MongoDB </div>
+      <div class="card"> <img src="github-logo.webp" alt="GitHub"> Git & GitHub </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <h2>My Certifications</h2>
+    <div class="grid">
+      <div class="card">Java + D.S.A</div>
+      <div class="card">Full Stack Development</div>
+      <div class="card">Experience Certificate</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS - Large clear images with anchor links -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid projects-grid">
+      <div class="card">
+        <a href="https://amanvirurkar.github.io/Luxe-Hair-Studio/" target="_blank">
+          <img class="project-img" src="luxehair.png" alt="Luxe Hair Studio">
+        </a>
+        <div>Luxe Hair Studio</div>
+      </div>
+      <div class="card">
+        <a href="https://amanvirurkar.github.io/Dictionary-app/" target="_blank">
+          <img class="project-img" src="dictionary.png" alt="Dictionary">
+        </a>
+        <div>Dictionary</div>
+      </div>
+      <div class="card">
+        <a href="https://amanvirurkar.github.io/Tic-Tac-Toe/" target="_blank">
+          <img class="project-img" src="tictactoe.png" alt="Tic Tac Toe">
+        </a>
+        <div>Tic Tac Toe Game</div>
+      </div>
+      <div class="card">
+        <a href="https://amanvirurkar.github.io/Rock-paper-Scissor-game/" target="_blank">
+          <img class="project-img" src="rock-paper2.png" alt="Rock Paper Scissor">
+        </a>
+        <div>Rock Paper Scissor Game</div>
+      </div>
+      <div class="card">
+        <a href="https://amanvirurkar.github.io/Random-Jokes-Generator-/" target="_blank">
+          <img class="project-img" src="jokegenerator.png" alt="Joke Generator">
+        </a>
+        <div>Joke Generator</div>
+      </div>
+       <div class="card">
+        <a href="https://amanvirurkar.github.io/Wheather-App/" target="_blank">
+          <img class="project-img" src="wheatherapp.png" alt="wheatherapp">
+        </a>
+        <div>Wheather App</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- PREMIUM FOOTER -->
+  <footer class="premium-footer">
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>Aman Virurkar</h3>
+          <p>Passionate developer crafting innovative solutions with Java, DSA & MERN Stack. Building the future, one
+            line of code at a time.</p>
+          <div class="social-links">
+            <a href="https://github.com/settings/profile" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/aman-virurkar-a50675354" aria-label="LinkedIn"><i
+                class="fab fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Skills</h4>
+          <ul>
+            <li>Java + DSA</li>
+            <li>MERN Stack</li>
+            <li>Full Stack</li>
+            <li>Responsive Design</li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <ul>
+            <li><i class="fas fa-envelope"></i> kunalvirurkar31@gmail.com</li>
+            <li><i class="fas fa-map-marker-alt"></i> Balaghat, India</li>
+            <li><i class="fas fa-phone"></i> +91 9179820740</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Aman Virurkar. Built with ❤️ in Balaghat.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PARTICLES.JS SCRIPT -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 60 },
+        "size": { "value": 3 },
+        "move": { "speed": 2 },
+        "line_linked": { "enable": true, "distance": 150, "color": "#0077ff" },
+        "color": { "value": "#0077ff" }
+      }
+    });
+
+    // Navbar active link on scroll
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav ul li a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 80;
+        if (scrollY >= top) current = sec.getAttribute("id");
+      });
+      navLinks.forEach(a => {
+        a.classList.remove("active");
+        if (a.getAttribute("href") === "#" + current) a.classList.add("active");
+      });
+    });
+
+    // Animate cards on scroll
+    const cards = document.querySelectorAll('.card');
+    function animateCards() {
+      const triggerBottom = window.innerHeight * 0.85;
+      cards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+        if (cardTop < triggerBottom) {
+          card.classList.add('animate');
+        }
+      });
+    }
+    window.addEventListener('scroll', animateCards);
+    window.addEventListener('load', animateCards);
+  </script>
+
+</body>
+
+</html>
